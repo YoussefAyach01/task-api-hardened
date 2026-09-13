@@ -4,6 +4,7 @@ import { config } from './config.js';
 import { migrate } from './db.js';
 import { redis } from './redis.js';
 import { registerRoutes } from './routes.js';
+import { registerMetrics } from './metrics.js';
 
 export async function buildServer() {
   const app = Fastify({
@@ -23,6 +24,7 @@ export async function buildServer() {
     nameSpace: 'rate-limit:',
   });
 
+  await registerMetrics(app);
   await registerRoutes(app);
 
   return app;

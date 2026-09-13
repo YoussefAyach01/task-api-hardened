@@ -40,6 +40,7 @@ curl -X DELETE localhost:3000/tasks/1
 - **Rate limiting**: `@fastify/rate-limit` is configured with a Redis store (`RATE_LIMIT_MAX` requests per `RATE_LIMIT_WINDOW_MS`, default 100/min per IP). Using Redis instead of the in-memory default means the limit is shared correctly if the API ever runs as more than one instance behind a load balancer.
 - **Caching**: `GET /tasks` is cached in Redis for `CACHE_TTL_SECONDS` (default 10s) and returns an `x-cache: hit|miss` header so the behavior is observable. Any write (`POST`/`PATCH`/`DELETE`) invalidates the cache immediately rather than waiting out the TTL, so reads are never stale after a write from the same API.
 - **Structured logging**: Fastify's built-in pino logger emits one JSON line per request (method, path, status, response time) in production; `pino-pretty` is used in development for readability.
+- **Metrics**: `GET /metrics` exposes Prometheus-format metrics (default Node.js process metrics plus an `http_request_duration_seconds` histogram labeled by method/route/status) — scraped by the separate `observability-stack` project.
 
 ## Tests
 
