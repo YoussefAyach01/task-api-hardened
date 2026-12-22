@@ -1,6 +1,7 @@
 {
   "name": "task-api-hardened",
   "version": "1.0.0",
+  "license": "MIT",
   "description": "A small task API hardened with Redis-backed rate limiting, response caching, and structured logging.",
   "type": "module",
   "private": true,
